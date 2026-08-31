@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrat groupe ou contrat individuel</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Journée 10 <span>/</span> Les assurances emprunteurs — Module 3</div><h1>Contrat groupe ou contrat individuel</h1><p class="sous">Fiche mémo détaillée — la mutualisation, et le point aveugle de la comparaison</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="J10_M3_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<div class="carte">
+<div class="enc"><span class="t">L&#x27;ACCROCHE DU MODULE</span>Deux propositions affichent <b>TOUTES DEUX</b> 0,30 %. Sur un prêt de 250 000 € sur 20 ans, l&#x27;une coûte 15 000 €, l&#x27;autre 8 679 €. 6 321 € <b>D&#x27;ÉCART POUR LE MÊME TAUX AFFICHÉ</b>. La réponse tient en trois mots que presque personne ne regarde : l&#x27;assiette de calcul.</div>
+</div>
+<h2><span class="num">1 ·</span>Deux objets différents</h2>
+<div class="carte">
+<table><thead><tr>
+<th><b>LE CONTRAT DE GROUPE</b> (collectif)</th>
+<th><b>LE CONTRAT INDIVIDUEL</b></th>
+</tr></thead><tbody>
+<tr><td>Contrat unique, souscrit <b>PAR LA BANQUE</b> auprès d&#x27;un assureur, auquel</td><td>Souscrit auprès d&#x27;un assureur extérieur</td></tr>
+<tr><td>chaque emprunteur <b>ADHÈRE</b></td><td>Tarif établi <b>POUR CET EMPRUNTEUR-LÀ</b></td></tr>
+<tr><td>Caractéristique essentielle : <b>LA MUTUALISATION</b></td><td>Selon l&#x27;âge exact, l&#x27;état de santé, la profession, le statut de fumeur</td></tr>
+<tr><td>Tarification par grandes tranches, le plus souvent par âge Même taux pour tous, quel que soit l&#x27;état de santé ou le métier</td><td>On parle de <b>DÉLÉGATION D&#x27;ASSURANCE</b></td></tr>
+</tbody></table>
+<div class="enc"><span class="t">CE QUE CE MODULE NE TRAITE PAS</span><b>LE DROIT</b> de choisir son assurance et de la changer relève du <b>MODULE</b> 4 — de la loi Lagarde à la loi Lemoine. Ici, on compare deux objets ; au module 4, on verra comment et quand passer de l&#x27;un à l&#x27;autre.</div>
+</div>
+<h2><span class="num">2 ·</span>Qui la mutualisation avantage — et qui elle dessert</h2>
+<div class="carte">
+<p>La mutualisation n&#x27;est ni bonne ni mauvaise en soi : elle crée des gagnants et des perdants, et il faut savoir lesquels.</p>
+<table><thead><tr>
+<th>Profil</th>
+<th>En contrat de <b>GROUPE</b></th>
+<th>En contrat <b>INDIVIDUEL</b></th>
+</tr></thead><tbody>
+<tr><td>55 ans · métier exposé · antécédent de santé</td><td>Il paie le <b>TARIF MOYEN</b> de sa tranche — la mutualisation le protège</td><td>Beaucoup plus cher, voire surprime ou refus</td></tr>
+<tr><td>30 ans · bonne santé · non-fumeur · métier de bureau</td><td>Il paie pour le risque des autres</td><td>Nettement moins cher</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">LA RÈGLE D&#x27;ORIENTATION — UTILE EN RENDEZ-VOUS</span><b>PLUS LE PROFIL EST FAVORABLE</b>, <b>PLUS LA DÉLÉGATION EST INTÉRESSANTE</b>.</div>
+<div class="enc"><span class="t">PLUS LE PROFIL EST DÉGRADÉ, PLUS LE CONTRAT DE GROUPE PROTÈGE.</span>Mais ce n&#x27;est qu&#x27;une orientation : elle ne dispense jamais de comparer réellement.</div>
+</div>
+<h2><span class="num">3 ·</span>Le point aveugle — l&#x27;assiette de calcul</h2>
+<div class="carte">
+<div class="enc"><span class="t">LE PRINCIPE</span>Une prime d&#x27;assurance, c&#x27;est <b>UN TAUX APPLIQUÉ À UNE ASSIETTE</b>. Le taux, tout le monde le regarde. <b>L&#x27;ASSIETTE</b>, presque personne.</div>
+<div class="duo">
+<div><div class="h">① <b>LE CAPITAL INITIAL</b></div>Le taux s&#x27;applique au montant emprunté au départ, et ne bouge plus <b>LA PRIME EST CONSTANTE</b> Le plus souvent dans les contrats de groupe L&#x27;emprunteur paie jusqu&#x27;au dernier mois une prime calculée sur un capital qu&#x27;il a en grande partie remboursé</div>
+<div><div class="h">② <b>LE CAPITAL RESTANT DÛ</b></div>Le taux s&#x27;applique au capital qui reste à rembourser, lequel diminue à chaque échéance <b>LA PRIME EST DÉGRESSIVE</b> Plus fréquemment dans les contrats individuels</div>
+</div>
+<div class="enc"><span class="t">UNE TENDANCE, PAS UNE RÈGLE</span>L&#x27;association « groupe = capital initial » et « individuel = capital restant dû » est une <b>TENDANCE DE MARCHÉ</b>. Certains contrats de groupe se calculent sur le capital restant dû, et l&#x27;inverse existe aussi. C&#x27;est précisément pour cela qu&#x27;il faut <b>VÉRIFIER L&#x27;ASSIETTE</b> au cas par cas.</div>
+</div>
+<h2><span class="num">4 ·</span>Le calcul qui démontre tout — <b>MÊME TAUX</b> de 0,30 %</h2>
+<div class="carte">
+<p>Prêt de 250 000 € sur 20 ans à 3,25 %. Recalcul annuel de la prime sur capital restant dû.</p>
+<table><thead><tr>
+<th></th>
+<th>Sur <b>CAPITAL INITIAL</b></th>
+<th>Sur <b>CAPITAL RESTANT DÛ</b></th>
+</tr></thead><tbody>
+<tr><td>1re année</td><td>750 € (62,50 €/mois)</td><td>750 € (62,50 €/mois)</td></tr>
+<tr><td>5e année</td><td>750 €</td><td>636 €</td></tr>
+<tr><td>10e année</td><td>750 €</td><td>472 €</td></tr>
+<tr><td>20e année</td><td>750 €</td><td>50 €</td></tr>
+<tr><td><b>COÛT TOTAL SUR 20 ANS</b></td><td>15 000 €</td><td>8 679 €</td></tr>
+<tr><td><b>ÉCART</b>, <b>À TAUX RIGOUREUSEMENT IDENTIQUE</b></td><td></td><td>6 321 €</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">LA CONSÉQUENCE MÉTHODOLOGIQUE</span><b>COMPARER DEUX TAUX D&#x27;ASSURANCE NE VEUT RIEN DIRE</b>. Un taux ne se compare qu&#x27;<b>À ASSIETTE ÉGALE</b> — et l&#x27;assiette n&#x27;est presque jamais indiquée sur les documents commerciaux.</div>
+</div>
+<h2><span class="num">5 ·</span>Ce qu&#x27;il faut comparer</h2>
+<div class="carte">
+<div class="enc"><span class="t">LA RÉPONSE VIENT DE LA JOURNÉE 6</span><b>ON NE COMPARE PAS DES TAUX</b>. <b>ON COMPARE DES COÛTS TOTAUX</b>. L&#x27;indicateur qui les agrège est <b>LE TAEG</b> — puisque l&#x27;assurance exigée par le prêteur y entre (module 1). Deux offres au même taux nominal de crédit peuvent afficher des TAEG très différents.</div>
+<div class="enc"><span class="t">LA QUESTION À POSER, EN UNE PHRASE :</span>« Quel est le <b>COÛT TOTAL</b> de cette assurance sur toute la durée du prêt ? » Pas le taux. Pas la cotisation mensuelle de la première année. Le coût total.</div>
+<table><thead><tr>
+<th>La comparaison réelle, avec des taux différents</th>
+<th>Coût sur 20 ans</th>
+</tr></thead><tbody>
+<tr><td>Contrat de <b>GROUPE</b> — 0,34 % du capital initial</td><td>17 000 €</td></tr>
+<tr><td>Contrat <b>INDIVIDUEL</b> — 0,25 % du capital restant dû</td><td>7 232 €</td></tr>
+<tr><td><b>ÉCART</b></td><td>9 768 €, soit 57 % de moins</td></tr>
+</tbody></table>
+<p>L&#x27;écart se joue autant sur l&#x27;assiette que sur le taux.</p>
+</div>
+<h2><span class="num">6 ·</span>Les trois autres différences</h2>
+<div class="carte">
+<table><thead><tr>
+<th></th>
+<th>Contrat de <b>GROUPE</b></th>
+<th>Contrat <b>INDIVIDUEL</b></th>
+</tr></thead><tbody>
+<tr><td><b>LES GARANTIES</b></td><td>Standardisées, identiques pour tous</td><td>Ajustables : durée de franchise, définition de l&#x27;incapacité, rachat d&#x27;exclusions (module 2)</td></tr>
+<tr><td><b>LES FORMALITÉS</b></td><td>Adhésion généralement plus simple et plus rapide</td><td>Formalités médicales souvent plus approfondies (sous réserve des dispenses — module 4)</td></tr>
+<tr><td><b>LA GESTION</b></td><td>Un seul interlocuteur</td><td>Deux entités distinctes : transmettre les justificatifs au bon endroit</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">CE QU&#x27;IL FAUT EN CONCLURE</span>Aucune de ces différences ne tranche à elle seule. Un client peut préférer un contrat de groupe <b>EN SACHANT</b> qu&#x27;il paiera davantage — et ce choix, informé, est parfaitement légitime. Votre rôle n&#x27;est pas de recommander systématiquement la délégation : c&#x27;est de faire en sorte que le choix soit éclairé.</div>
+<div class="enc"><span class="t">À RETENIR</span>• Contrat de groupe : souscrit par la banque, l&#x27;emprunteur adhère · <b>MUTUALISATION</b>, tarif par tranche d&#x27;âge. • Contrat individuel : tarif établi au cas par cas · on parle de <b>DÉLÉGATION</b>. • La mutualisation avantage les profils à risque et dessert les profils favorables. • Deux assiettes : capital initial (prime constante) et capital restant dû (prime dégressive). • À taux identique, 6 321 € d&#x27;écart selon l&#x27;assiette. • On compare des <b>COÛTS TOTAUX</b>, jamais des taux. Sources vérifiées au 20 août 2026. Contrat de groupe et mutualisation, contrat individuel et délégation d&#x27;assurance, assiettes de calcul de la prime, différences de garanties, de formalités et de gestion : sources professionnelles concordantes. Rappels du module 1 et de la journée 6 (l&#x27;assurance conditionne l&#x27;octroi, donc elle entre dans le TAEG), du module 2 (garanties ajustables) et renvoi au module 4 (droit de choisir et de changer d&#x27;assurance : loi Lagarde 2010, loi Hamon 2014, amendement Bourquin 2017, loi Lemoine du 28 février 2022). Arrêté du 18 juillet 2022, annexe A, section A.4. Les calculs ont été effectués et vérifiés en interne, avec un recalcul annuel de la prime sur capital restant dû. <b>RÉSERVES</b> : les taux utilisés sont des taux de démonstration et ne reflètent pas des tarifs de marché — la tarification est l&#x27;objet du module 6 ; l&#x27;association « groupe = capital initial » et « individuel = capital restant dû » est une <b>TENDANCE DE MARCHÉ ET NON UNE RÈGLE</b>, l&#x27;assiette devant se vérifier au cas par cas ; les modalités exactes de calcul sur capital restant dû varient selon les contrats (recalcul annuel, trimestriel ou selon un échéancier prévisionnel).</div>
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div></body></html>
